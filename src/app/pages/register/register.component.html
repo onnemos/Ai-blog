@@ -1,0 +1,47 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h3 page-title mb-3">Register</h1>
+          <p class="text-muted">Create a fake account for this demo app.</p>
+
+          @if (errorMessage) {
+            <div class="alert alert-danger">{{ errorMessage }}</div>
+          }
+
+          <form (ngSubmit)="register()">
+            <div class="mb-3">
+              <label class="form-label" for="username">Username</label>
+              <input id="username" type="text" class="form-control" [(ngModel)]="username" name="username">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="email">Email</label>
+              <input id="email" type="email" class="form-control" [(ngModel)]="email" name="email">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="password">Password</label>
+              <input id="password" type="password" class="form-control" [(ngModel)]="password" name="password">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="confirmPassword">Confirm Password</label>
+              <input
+                id="confirmPassword"
+                type="password"
+                class="form-control"
+                [(ngModel)]="confirmPassword"
+                name="confirmPassword"
+              >
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Register</button>
+          </form>
+
+          <p class="mt-3 mb-0">
+            Already have an account?
+            <a routerLink="/login">Login here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

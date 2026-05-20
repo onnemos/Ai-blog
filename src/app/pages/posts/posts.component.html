@@ -1,0 +1,42 @@
+<div class="container py-5">
+  <h1 class="page-title mb-1">All Posts</h1>
+  <p class="section-subtitle mb-4">Search and filter posts about AI and technology.</p>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="row g-3">
+    <div class="col-md-7">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search posts by title"
+        [(ngModel)]="searchText"
+      >
+    </div>
+    <div class="col-md-3">
+      <select class="form-select" [(ngModel)]="selectedCategory">
+        <option value="">All Categories</option>
+        @for (category of categories; track category) {
+          <option [value]="category">{{ category }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-2 d-grid">
+      <button class="btn btn-outline-secondary" type="button" (click)="clearFilters()">Clear</button>
+    </div>
+      </div>
+    </div>
+  </div>
+
+  @if (filteredPosts.length > 0) {
+    <div class="row g-4">
+      @for (post of filteredPosts; track post.id) {
+        <div class="col-md-6 col-lg-4">
+          <app-post-card [post]="post"></app-post-card>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="alert alert-info">No posts found.</div>
+  }
+</div>
